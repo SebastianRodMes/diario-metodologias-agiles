@@ -291,6 +291,19 @@
     </div>
   </footer>
 
+  <!-- ========================================================================
+       5. MODAL LIGHTBOX PARA EVIDENCIAS
+       ======================================================================== -->
+  <div id="evidence-lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" title="Cerrar (Esc)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Evidencia ampliada" class="lightbox-img">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
   <!-- App Script -->
   <script src="js/app.js"></script>
 </body>

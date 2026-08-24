@@ -29,6 +29,12 @@ const ACADEMIC_WEEKS = [
 2. Imprudente y Deliberada:  "No hay tiempo para diseño ni pruebas; entreguemos como esté".
 3. Prudente e Inadvertida:   "Tras implementar la solución, aprendimos cuál era la arquitectura correcta".
 4. Imprudente e Inadvertida: "¿Qué es un patrón de diseño o una prueba automatizada?".`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s1_01.png",
+        caption: "Resolución del Caso 1: Clasificación de Cuadrantes de Deuda Técnica (Martin Fowler)"
+      }
+    ],
     reflection: "Al estudiar los cuadrantes de la deuda técnica, comprendí que no toda deuda es un error, sino una decisión estratégica cuando es 'Prudente y Deliberada'. Aprendí que mi responsabilidad como futuro ingeniero es documentar y planificar cuándo se saldará dicha deuda para no degradar el sistema a largo plazo.",
     tags: ["Ingeniería de Software", "Deuda Técnica", "Ética ACM/IEEE", "Caso 1"]
   },
@@ -56,6 +62,12 @@ const ACADEMIC_WEEKS = [
 [RF-02] Generación automática de comprobantes de pago en formato PDF.
 [RNF-01] Tiempo de respuesta de consultas concurrentes menor a 1.8 segundos.
 [RNF-02] Cifrado de datos sensibles en tránsito y reposo mediante TLS 1.3 / AES-256.`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s2_01.png",
+        caption: "Resolución del Caso 2: Clasificación y Análisis de Requerimientos Funcionales y No Funcionales (UTN Virtual Plus)"
+      }
+    ],
     reflection: "En esta lección aprendí la importancia de formular los requerimientos no funcionales con métricas cuantitativas y testeables. Descubrí que no basta con decir que 'el sistema sea rápido', sino definir parámetros concretos como tiempos de respuesta menores a 2 segundos y cifrado robusto.",
     tags: ["Gestión Proyectos", "PMI", "Req. Funcionales", "Req. No Funcionales", "Caso 2"]
   },
@@ -82,6 +94,12 @@ const ACADEMIC_WEEKS = [
 - SHOULD: Notificaciones por correo y reportes de notas en PDF.
 - COULD:  Personalización de tema visual e historial descargable en Excel.
 - WON'T:  Módulo de chat en tiempo real (Pospuesto para siguientes versiones).`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s3_01.png",
+        caption: "Resolución del Caso 3: Matriz de Priorización de Funcionalidades con el Método MoSCoW"
+      }
+    ],
     reflection: "Al trabajar con el método MoSCoW, me di cuenta de lo fundamental que es acordar con el cliente qué funciones integran el MVP. Aprendí a priorizar lo crítico ('Must') para evitar el crecimiento descontrolado del alcance y entregar valor tangible desde la primera versión.",
     tags: ["SDLC", "Modelos Predictivos", "Cascada", "Modelo en V", "MoSCoW", "Quiz 1"]
   },
@@ -137,6 +155,12 @@ Criterios de Aceptación:
 - Dado que [Contexto inicial]
 - Cuando [Acción realizada]
 - Entonces [Resultado esperado verificable]`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s5_01.png",
+        caption: "Práctica SCRUM: Repositorio veterinaria-scrum (Grupo 3) y especificación de Historias de Usuario con roles y prioridades"
+      }
+    ],
     reflection: "Al profundizar en Scrum, comprendí que los tres pilares del empirismo (Transparencia, Inspección y Adaptación) requieren una cultura de honestidad técnica. Entendí con claridad el rol del Product Owner al priorizar el valor y el del Scrum Master al remover nuestros bloqueos diarios.",
     tags: ["SCRUM", "Pilares Empíricos", "Product Owner", "Scrum Master", "Product Goal", "Quiz 2"]
   },
@@ -331,6 +355,12 @@ const sesionPareja = {
 Suite de Pruebas: auth.test.js, billing.test.js, records.test.js
 Resultados: 18 pruebas ejecutadas, 18 aprobadas (100% de éxito)
 Estado: Listo para Small Release`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s13_01.png",
+        caption: "Proyecto XP: Interfaz interactiva de Red Social (Grupo 3) con publicaciones, contador de interacciones y reacciones"
+      }
+    ],
     reflection: "Aplicar la práctica de Small Releases e Integración Continua en el proyecto XP me dio una enorme seguridad: saber que cada pocas horas ejecutamos pruebas unitarias automatizadas me permitió refactorizar sin miedo a romper código existente.",
     tags: ["XP", "Small Releases", "TDD", "Testing", "Virtual"]
   },
@@ -354,6 +384,16 @@ Estado: Listo para Small Release`,
 Total de Historias Completadas: 20 / 20 (100%)
 Cobertura de Pruebas: 94.6%
 Estado: Aprobado para entrega final`,
+    evidences: [
+      {
+        src: "img/evidencias/evidencia_s14_01.png",
+        caption: "Proyecto XP: Implementación de categorías, filtros por tipo, moderación y exportación de respaldos"
+      },
+      {
+        src: "img/evidencias/evidencia_s14_02.png",
+        caption: "Proyecto XP: Sistema de comentarios anidados, publicaciones favoritas y paginación en vivo"
+      }
+    ],
     reflection: "Completar las 20 historias de usuario del proyecto XP respetando el ritmo sostenible (sin horas extra desmedidas) me demostró que la disciplina técnica y la calidad en el código aceleran el desarrollo en lugar de retrasarlo.",
     tags: ["XP Finalizado", "20 Historias", "Pair Programming", "Testing", "Ritmo Sostenible"]
   },
@@ -485,6 +525,26 @@ function renderWeeklyEntries() {
             <div class="section-label-clean"><i class="bi bi-code-slash"></i> Estructura Técnica Aplicada</div>
             <pre class="code-snippet-clean mb-0"><code>${escapeHtml(item.snippet)}</code></pre>
           </div>
+
+          <!-- Evidencias Visuales del Trabajo -->
+          ${item.evidences && item.evidences.length > 0 ? `
+          <div class="entry-block">
+            <div class="section-label-clean"><i class="bi bi-images"></i> Evidencias Visuales del Trabajo</div>
+            <div class="evidence-grid">
+              ${item.evidences.map((ev, idx) => `
+                <div class="evidence-item" onclick="openLightbox('${ev.src}', '${escapeHtml(ev.caption)}')">
+                  <div class="evidence-img-wrap">
+                    <img src="${ev.src}" alt="${escapeHtml(ev.caption)}" loading="lazy" class="evidence-thumb">
+                    <div class="evidence-overlay">
+                      <i class="bi bi-arrows-fullscreen"></i> Ver evidencia
+                    </div>
+                  </div>
+                  <div class="evidence-caption">${escapeHtml(ev.caption)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
 
           <!-- Conceptos Teóricos -->
           <div class="entry-block">
@@ -625,6 +685,34 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+// 5. Manejo de Lightbox para Evidencias
+function openLightbox(src, caption) {
+  const modal = document.getElementById("evidence-lightbox");
+  const img = document.getElementById("lightbox-img");
+  const cap = document.getElementById("lightbox-caption");
+  if (!modal || !img || !cap) return;
+
+  img.src = src;
+  cap.textContent = caption;
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox(e) {
+  const modal = document.getElementById("evidence-lightbox");
+  if (!modal) return;
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeLightbox();
+  }
+});
+
+window.openLightbox = openLightbox;
+window.closeLightbox = closeLightbox;
 window.toggleEntry = toggleEntry;
 window.toggleAllEntries = toggleAllEntries;
 window.resetFilters = resetFilters;
