@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Diario de Metodologías Ágiles — Sebastián Rodríguez Mesén</title>
+  <meta name="description" content="Diario de aprendizaje personal del curso Metodologías Ágiles de Desarrollo de Software. Estudiante: Sebastián Rodríguez Mesén (Cédula: 119050023).">
+  <meta name="author" content="Sebastián Rodríguez Mesén">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (Grid & Utilities) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Minimalist CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HEADER MINIMALISTA
+       ======================================================================== -->
+  <header class="minimal-header">
+    <div class="container-lg">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        
+        <!-- Brand / Identity -->
+        <a href="index.html" class="brand-text">
+          <i class="bi bi-journal-text text-secondary"></i>
+          <span>Mi Diario de Metodologías Ágiles</span>
+        </a>
+
+        <!-- Student Tag & Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <span class="student-tag d-none d-sm-inline">
+            Sebastián Rodríguez Mesén • Cédula: 119050023
+          </span>
+
+          <button onclick="window.print()" class="btn-clean-icon" title="Imprimir o guardar como PDF">
+            <i class="bi bi-printer"></i>
+          </button>
+
+          <button id="theme-toggle-btn" class="btn-clean-icon" title="Cambiar tema (Atajo: T)">
+            <i id="theme-toggle-icon" class="bi bi-sun"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main class="py-4">
+    <div class="container-lg">
+      
+      <!-- Academic Overview Card -->
+      <section class="overview-box">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+          <div>
+            <h1 class="h4 fw-bold mb-1" style="letter-spacing: -0.01em;">Mi Bitácora de Aprendizaje</h1>
+            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+              Registro personal de mis lecciones, prácticas, proyectos y reflexiones durante las 15 semanas del cuatrimestre.
+            </p>
+          </div>
+          <span class="badge bg-subtle text-secondary border border-subtle font-mono px-3 py-2" style="font-size: 0.76rem;">
+            15 Semanas • Mayo — Agosto 2026
+          </span>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="meta-grid">
+          <div>
+            <div class="meta-item-label">Estudiante</div>
+            <div class="meta-item-value">Sebastián Rodríguez Mesén</div>
+            <div class="text-muted font-mono" style="font-size: 0.76rem;">Cédula: 119050023</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Curso</div>
+            <div class="meta-item-value">Metodologías Ágiles</div>
+            <div class="text-muted" style="font-size: 0.76rem;">Ingeniería de Software</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Profesor</div>
+            <div class="meta-item-value">Jonathan Vindas Benavides</div>
+            <div class="text-muted font-mono" style="font-size: 0.76rem;">Horario: Jueves 6-7pm</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Mi Estado Académico</div>
+            <div class="meta-item-value text-success">
+              <i class="bi bi-check2-circle me-1"></i> 100% Completado
+            </div>
+            <div class="text-muted font-mono" style="font-size: 0.76rem;">Scrum & XP Entregados</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Navigation & Filters Toolbar -->
+      <section class="toolbar-box">
+        <!-- Search Input -->
+        <input type="text" id="search-input" class="search-input-clean" placeholder="Buscar en mis lecciones (Scrum, XP, Deuda Técnica, etc.) — Atajo: /">
+
+        <!-- Category Filters -->
+        <div class="d-flex flex-wrap gap-1 align-items-center">
+          <button class="filter-btn-pill active" data-filter="all">Todas</button>
+          <button class="filter-btn-pill" data-filter="fundamentos">Fundamentos & SDLC</button>
+          <button class="filter-btn-pill" data-filter="scrum">Scrum</button>
+          <button class="filter-btn-pill" data-filter="xp">Extreme Programming</button>
+          <button class="filter-btn-pill" data-filter="cierre">Cierre</button>
+        </div>
+
+        <!-- Controls: Expand/Collapse & Count -->
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <span id="entries-count" class="font-mono text-muted" style="font-size: 0.76rem;">15 registros</span>
+          <button id="toggle-all-btn" class="btn-clean" onclick="toggleAllEntries()">
+            <i class="bi bi-arrows-expand me-1"></i> Expandir todas
+          </button>
+        </div>
+      </section>
+
+      <!-- 15 Weekly Journal Entries (Renderizado Dinámico) -->
+      <section id="entries-container" class="mb-5">
+        <!-- Inyectado desde app.js -->
+      </section>
+
+      <!-- ========================================================================
+           3. SECCIÓN DE REFERENCIA TÉCNICA (SÍNTESIS TEÓRICA)
+           ======================================================================== -->
+      <section class="mt-5 pt-3 border-top" style="border-color: var(--border-color) !important;">
+        
+        <div class="mb-4">
+          <h2 class="h5 fw-bold mb-1">Mi Compendio de Marcos Metodológicos</h2>
+          <p class="text-secondary" style="font-size: 0.85rem;">
+            Síntesis comparativa de las metodologías de desarrollo que estudié y apliqué en mis proyectos.
+          </p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="clean-table-box">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Metodología</th>
+                <th>Enfoque Principal</th>
+                <th>Ciclo de Trabajo</th>
+                <th>Roles Clave</th>
+                <th>Prácticas Centrales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold text-primary font-mono">SCRUM</td>
+                <td>Gestión empírica e iterativa para entrega continua de valor.</td>
+                <td>Sprints fijos (1 a 4 semanas).</td>
+                <td>Product Owner, Scrum Master, Developers.</td>
+                <td>Planning, Daily, Review, Retrospective, Backlogs con compromisos.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-primary font-mono">Extreme Programming (XP)</td>
+                <td>Excelencia técnica, calidad de código y diseño simple.</td>
+                <td>Iteraciones cortas (1 a 2 semanas) con entregas frecuentes.</td>
+                <td>Driver & Navigator, Customer, Tracker, Coach.</td>
+                <td>Pair Programming, TDD, Integración Continua, Refactorización, Ritmo Sostenible.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-primary font-mono">Kanban</td>
+                <td>Visualización de flujo y optimización de trabajo en progreso.</td>
+                <td>Flujo continuo bajo demanda (sin sprints fijos).</td>
+                <td>Sin roles rígidos; respeta la estructura actual.</td>
+                <td>Tablero visual, límites WIP, gestión de cuellos de botella y métricas de Lead Time.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-primary font-mono">Predictivo (Cascada / V)</td>
+                <td>Planificación secuencial exhaustiva y control riguroso de fases.</td>
+                <td>Lineal por etapas (Análisis, Diseño, Código, Pruebas).</td>
+                <td>Project Manager, Analistas, Diseñadores, Testers.</td>
+                <td>Especificación formal inicial, diagramas de Gantt, control de cambios estricto.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Technical Debt 4 Quadrants Clean Layout -->
+        <div class="mb-4">
+          <h3 class="h6 fw-bold mb-1">Cuadrantes de la Deuda Técnica (Martin Fowler)</h3>
+          <p class="text-secondary" style="font-size: 0.82rem;">
+            Matriz de clasificación de compromisos y decisiones arquitectónicas que analicé durante el curso.
+          </p>
+        </div>
+
+        <div class="debt-grid-clean">
+          <div class="debt-card-clean">
+            <span class="debt-tag-clean text-success">Prudente & Deliberada</span>
+            <div class="fw-semibold text-primary mb-1" style="font-size: 0.86rem;">
+              "Debemos salir a producción ya; refactorizaremos en la próxima iteración"
+            </div>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+              Decisión estratégica consciente para obtener ventaja competitiva rápida, con un plan programado de pago de deuda técnica.
+            </p>
+          </div>
+
+          <div class="debt-card-clean">
+            <span class="debt-tag-clean text-danger">Imprudente & Deliberada</span>
+            <div class="fw-semibold text-primary mb-1" style="font-size: 0.86rem;">
+              "No hay tiempo para diseño ni pruebas automatizadas"
+            </div>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+              Negligencia técnica donde el equipo conoce las buenas prácticas pero las ignora por prisas sin justificación de negocio.
+            </p>
+          </div>
+
+          <div class="debt-card-clean">
+            <span class="debt-tag-clean text-info">Prudente & Inadvertida</span>
+            <div class="fw-semibold text-primary mb-1" style="font-size: 0.86rem;">
+              "Ahora que terminamos la solución, entendemos cómo debió diseñarse"
+            </div>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+              Aprendizaje genuino post-implementación donde surgen patrones arquitectónicos superiores que no eran evidentes al inicio.
+            </p>
+          </div>
+
+          <div class="debt-card-clean">
+            <span class="debt-tag-clean text-warning">Imprudente & Inadvertida</span>
+            <div class="fw-semibold text-primary mb-1" style="font-size: 0.86rem;">
+              "¿Qué son patrones de diseño o pruebas unitarias?"
+            </div>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+              Deuda originada por falta de capacitación y desconocimiento de los estándares elementales de la ingeniería de software.
+            </p>
+          </div>
+        </div>
+
+        <!-- Requirements & MoSCoW -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="debt-card-clean h-100">
+              <h4 class="h6 fw-bold mb-2 text-primary">Requerimientos Funcionales vs No Funcionales</h4>
+              <div class="mb-2">
+                <strong class="text-primary" style="font-size: 0.82rem;">Requerimientos Funcionales (RF):</strong>
+                <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+                  Servicios y comportamientos específicos que el sistema debe ejecutar para los usuarios (ej. procesar matrícula, emitir facturas).
+                </p>
+              </div>
+              <div>
+                <strong class="text-primary" style="font-size: 0.82rem;">Requerimientos No Funcionales (RNF):</strong>
+                <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+                  Restricciones de calidad global según ISO 25010: rendimiento (&lt; 2s), seguridad criptográfica, disponibilidad (99.9%) y mantenibilidad.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="debt-card-clean h-100">
+              <h4 class="h6 fw-bold mb-2 text-primary">Método MoSCoW de Priorización</h4>
+              <ul class="text-secondary ps-3 mb-0" style="font-size: 0.8rem;">
+                <li class="mb-1"><b>MUST:</b> Funcionalidades críticas obligatorias para la viabilidad del release.</li>
+                <li class="mb-1"><b>SHOULD:</b> Requerimientos importantes pero no bloqueantes; existen alternativas.</li>
+                <li class="mb-1"><b>COULD:</b> Deseables si sobra tiempo y presupuesto; no afectan la entrega base.</li>
+                <li><b>WON'T:</b> Descartadas conscientemente para este ciclo a fin de evitar el desvío de alcance.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       4. FOOTER MINIMALISTA
+       ======================================================================== -->
+  <footer class="minimal-footer">
+    <div class="container-lg">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div>
+          <strong>Mi Diario de Metodologías Ágiles</strong> • Sebastián Rodríguez Mesén (Cédula: 119050023)
+        </div>
+        <div class="font-mono text-muted" style="font-size: 0.76rem;">
+          Profesor: Jonathan Vindas Benavides • Periodo: Mayo — Agosto 2026
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
